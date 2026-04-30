@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sam ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Chat box */
+.chat-container {
+    width: 360px;
+    height: 600px;
+    background: #e5ddd5;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.header {
+    background: #075e54;
+    color: white;
+    padding: 15px;
+    font-weight: bold;
+}
+
+.chat {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.msg {
+    max-width: 75%;
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 10px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.sent { background: #dcf8c6; align-self: flex-end; }
+.received { background: white; align-self: flex-start; }
+
+.typing {
+    font-size: 12px;
+    color: gray;
+    margin: 5px;
+    display: none;
+}
+
+button {
+    margin: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-800px); opacity: 0;}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<div class="chat-container">
+
+<div class="header">Sam ❤️</div>
+
+<div class="chat" id="chatBox">
+
+<div class="msg sent">Hey Sam…</div>
+<div class="msg sent">I need to tell you something honestly.</div>
+<div class="msg sent">I'm really sorry.</div>
+
+<div class="msg sent">I should’ve told you earlier about my flight training.</div>
+<div class="msg sent">It changed from 4 months to 10 months… and I didn’t tell you.</div>
+
+<div class="msg received">Oh…</div>
+
+<div class="msg sent">Yeah… I know that probably felt off.</div>
+<div class="msg sent">And you had every right to feel that way.</div>
+
+<div class="msg sent">You deserved honesty from the start.</div>
+
+<div class="msg received">Why didn’t you tell me?</div>
+
+<div class="msg sent">I think I was scared of messing things up with you.</div>
+<div class="msg sent">But in doing that… I actually did mess up.</div>
+
+<div class="msg sent">And I’m genuinely sorry for that.</div>
+
+<div class="msg sent">Because the truth is…</div>
+<div class="msg sent">I really like talking to you.</div>
+<div class="msg sent">It’s not something casual for me.</div>
+
+<div class="msg sent">I want to talk to you for a long, long time.</div>
+<div class="msg sent">Not just now… but something real, built properly.</div>
+
+<div class="msg received">Hmm…</div>
+
+<div class="msg sent">I promise I won’t hide anything again.</div>
+<div class="msg sent">No matter what, I’ll always be honest with you.</div>
+
+<div class="msg sent">Even if I’m far away…</div>
+<div class="msg sent">I still want you in my life.</div>
+
+<div class="msg sent">I’m really sorry, Sam ❤️</div>
+
+</div>
+
+<div class="typing" id="typing">typing...</div>
+
+<button onclick="startChat()">Tap to read 💬</button>
+<button id="forgiveBtn" style="display:none;" onclick="forgive()">Can we make this right? ❤️</button>
+
+</div>
+
+<script>
+let messages = document.querySelectorAll(".msg");
+let i = 0;
+let started = false;
+
+function startChat() {
+    if (!started) {
+        document.getElementById("bgMusic").play();
+        started = true;
+    }
+
+    if (i < messages.length) {
+        let typing = document.getElementById("typing");
+        typing.style.display = "block";
+
+        setTimeout(() => {
+            typing.style.display = "none";
+            messages[i].style.display = "block";
+
+            let chatBox = document.getElementById("chatBox");
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            i++;
+        }, 800);
+    }
+
+    if (i >= messages.length) {
+        document.getElementById("forgiveBtn").style.display = "block";
+    }
+}
+
+function forgive() {
+    alert("That means everything to me ❤️");
+
+    for (let j = 0; j < 50; j++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
